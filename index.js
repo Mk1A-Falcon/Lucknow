@@ -17,11 +17,13 @@ app.command("/welcome-to-lucknow", async({command,ack,respond}) => {
   });
 });
 
+app.message()
+
 app.event("member_joined_channel", async ({event, client}) => {
   if (event.channel === `C0BPRKH1EUR`) {
     await client.chat.postMessage ({
       channel : event.channel,
-      text: `*WELCOME TO <#C0BPRKH1EUR>* :shard: <@${event.user}> :hii:\n_Make sure to give a read to the <canvas!|https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0CT5DN4TT2>_ :3c:\n* _Ping me in a message to know more about Lucknow!_`
+      text: `*WELCOME TO <#C0BPRKH1EUR>*:shard: <@${event.user}> :hii:\nMake sure to give a read to the <https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0CT5DN4TT2|canvas!>\n\n• _Ping me in a message to know more about Lucknow! :3c:_`
     })
   };
 });
