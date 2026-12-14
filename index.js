@@ -17,7 +17,21 @@ app.command("/welcome-to-lucknow", async({command,ack,respond}) => {
   });
 });
 
-app.message()
+app.message(/What is Lucknow/i, async ({message,say}) => {
+  try{
+    if(message.subtype === "bot_message") return;
+    await say ({
+      text: `Consider reading the <https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0CT5DN4TT2|canvas>! :3c:`,
+      thread_ts: message.ts,
+    });
+  }
+  catch (errrrr){
+    console.log(errrrr);
+    await say ({
+      text: "Just google it vro :wilted-rose:\n\n*Error:* Slack Api failed to connect. :3d-sad-emoji:"
+    })
+  };
+});
 
 app.event("member_joined_channel", async ({event, client}) => {
   if (event.channel === `C0BPRKH1EUR`) {
