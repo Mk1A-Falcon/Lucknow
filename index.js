@@ -17,6 +17,15 @@ app.command("/welcome-to-lucknow", async({command,ack,respond}) => {
   });
 });
 
+app.event("member_joined_channel", async ({event, client}) => {
+  if (event.channel === `C0BPRKH1EUR`) {
+    await client.chat.postMessage ({
+      channel : event.channel,
+      text: ``
+    })
+  };
+});
+
 (async () => {
   await app.start();
   console.log("Up!")
