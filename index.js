@@ -21,7 +21,7 @@ app.event("member_joined_channel", async ({event, client}) => {
   if (event.channel === `C0BPRKH1EUR`) {
     await client.chat.postMessage ({
       channel : event.channel,
-      text: ``
+      text: `*WELCOME TO <#C0BPRKH1EUR>* <@${event.user}> :hii:\n\n_Make sure to give a read to the rules!_< |https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0CT5DN4TT2> :3c:`
     })
   };
 });
