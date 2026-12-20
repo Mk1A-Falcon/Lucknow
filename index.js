@@ -57,6 +57,7 @@ app.message(/What is Lucknow/i, async ({message,say}) => {
 app.event("app_mention", async({event,client,say}) => {
   const prompt = event.text;
   const thread_ts = event.thread_ts;
+  let result;
   try {
     await client.chat.postEphemeral ({
       text: `*Loading* :thinkies:`,
@@ -64,9 +65,26 @@ app.event("app_mention", async({event,client,say}) => {
       user: event.user,
       thread_ts: thread_ts,
     });
+    try {
+      result = await gemaicall("gemini-3.5-flash-lite", prompt, systeminstructions);
+      await say ({
+        text: result,
+        thread_ts: thread_ts
+      });
+    }
+    catch (err) {
+      console.log(Err);
+      result = await gemaicall("gemini-3.1-flash-lite", prompt, systeminstructions);
+      await say ({
+        text:  result,
+        thread_ts: thread_ts
+      });
+    }
   }
   catch (err) {
-
+    await say ({
+      text: `bot was unable to send messages :3d-sad-emoji:\n\nPlease contact <@U0AE3R4FR3R> if you feel this is an error. :pf:`
+    })
   };
 });
 
