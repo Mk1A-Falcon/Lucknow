@@ -4,7 +4,7 @@ const { App } = require("@slack/bolt");
 
 const { GoogleGenAI } = require("@google/genai");
 
-const { systeminstructions } = require("./memory.js");
+const { systeminstructions } = require("./config.js");
 
 const ai = new GoogleGenAI({
   apiKey : process.env.GEMINI_API_KEY,
