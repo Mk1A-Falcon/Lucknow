@@ -4,11 +4,24 @@ const { App } = require("@slack/bolt");
 
 const { GoogleGenAI } = require("@google/genai");
 
+const { systeminstructions } = require("./memory.js");
+
 const ai = new GoogleGenAI({
   apiKey : process.env.GEMINI_API_KEY,
 });
 
+// function for google-genAI
+async function gemaicall(model,prompt,systeminstructions) { // https://aistudio.google.com/docs/api-key?codelanguage=javascript
+  const output = await geminiai.models.generateContent ({
+    model: model,
+    contents: prompt,
+    config: {
+      systeminstructions
+    }
+  });
 
+  return output.text;
+};
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN,
