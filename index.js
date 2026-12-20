@@ -33,6 +33,10 @@ app.message(/What is Lucknow/i, async ({message,say}) => {
   };
 });
 
+app.event("app_mention", async({}) => {
+
+});
+
 app.event("member_joined_channel", async ({event, client}) => {
   if (event.channel === `C0BPRKH1EUR`) {
     await client.chat.postMessage ({
