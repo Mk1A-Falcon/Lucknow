@@ -13,8 +13,9 @@ Utilises events, commands, api fetches and pre-formatted responses using app.mes
 ## Local Setup Instructions-
 1. Create a app from api.slack.com/apps.
 2. Make sure your bot has the following enabled-
-    + Events - app_mention, member_joined_channel, message.channels, message.groups, message.im
-    + Bot Token Scopes - 
+    + Bot Events - app_mention, member_joined_channel, message.channels, message.groups, message.im
+    + Bot Token Scopes - app_mentions:read, channels:history, channels:read, chat:write, commands, groups:history, groups:read, im:history, mpim:read, users:read  
+    
 3. In a appropriate repo folder, open terminal/powershell and run the following commands-  
 ```
 git clone https://github.com/Mk1A-Falcon/Lucknow.git
