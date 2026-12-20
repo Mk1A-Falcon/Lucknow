@@ -11,7 +11,11 @@ Utilises events, commands, api fetches and pre-formatted responses using app.mes
 <img src="./VIEWME/image.png">
 
 ## Local Setup Instructions-
-In a appropriate repo folder, open terminal/powershell and run the following commands-
+1. Create a app from api.slack.com/apps.
+2. Make sure your bot has the following enabled-
+    + Events - app_mention, member_joined_channel, message.channels, message.groups, message.im
+    + Bot Token Scopes - 
+3. In a appropriate repo folder, open terminal/powershell and run the following commands-  
 ```
 git clone https://github.com/Mk1A-Falcon/Lucknow.git
 cd Lucknow
@@ -23,3 +27,6 @@ npm install
 # ^^ installs all dependencies
 node index.js
 ```
+
+
+### Random Links-
