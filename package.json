@@ -19,7 +19,11 @@
   },
   "homepage": "https://github.com/Mk1A-Falcon/Lucknow#readme",
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "@slack/bolt": "^5.2.0",
     "dotenv": "^18.0.10"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true
   }
 }
