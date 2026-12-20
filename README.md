@@ -9,3 +9,17 @@ Utilises events, commands, api fetches and pre-formatted responses using app.mes
 
 ## Project in Action-
 <img src="./VIEWME/image.png">
+
+## Local Setup Instructions-
+In a appropriate repo folder, open terminal/powershell and run the following commands-
+```
+git clone https://github.com/Mk1A-Falcon/Lucknow.git
+cd Lucknow
+cp .env.example .env 
+# ^^ add your own tokens from googlestudio
+cp config.example.js .js
+# ^^ add a appropriate system prompt for your own bot!
+npm install
+# ^^ installs all dependencies
+node index.js
+```
