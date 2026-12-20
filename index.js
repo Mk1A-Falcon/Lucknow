@@ -12,11 +12,11 @@ const ai = new GoogleGenAI({
 
 // function for google-genAI
 async function gemaicall(model,prompt,systeminstructions) { // https://aistudio.google.com/docs/api-key?codelanguage=javascript
-  const output = await geminiai.models.generateContent ({
+  const output = await ai.models.generateContent ({
     model: model,
     contents: prompt,
     config: {
-      systeminstructions
+      systemInstruction :systeminstructions
     }
   });
 
@@ -73,7 +73,7 @@ app.event("app_mention", async({event,client,say}) => {
       });
     }
     catch (err) {
-      console.log(Err);
+      console.log(err);
       result = await gemaicall("gemini-3.1-flash-lite", prompt, systeminstructions);
       await say ({
         text:  result,
@@ -82,6 +82,7 @@ app.event("app_mention", async({event,client,say}) => {
     }
   }
   catch (err) {
+    console.log(err);
     await say ({
       text: `bot was unable to send messages :3d-sad-emoji:\n\nPlease contact <@U0AE3R4FR3R> if you feel this is an error. :pf:`
     })
