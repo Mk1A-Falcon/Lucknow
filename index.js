@@ -54,8 +54,20 @@ app.message(/What is Lucknow/i, async ({message,say}) => {
   };
 });
 
-app.event("app_mention", async({}) => {
-  
+app.event("app_mention", async({event,client,say}) => {
+  const prompt = event.text;
+  const thread_ts = event.thread_ts;
+  try {
+    await client.chat.postEphemeral ({
+      text: `*Loading* :thinkies:`,
+      channel: event.channel,
+      user: event.user,
+      thread_ts: thread_ts,
+    });
+  }
+  catch (err) {
+
+  };
 });
 
 app.event("member_joined_channel", async ({event, client}) => {
